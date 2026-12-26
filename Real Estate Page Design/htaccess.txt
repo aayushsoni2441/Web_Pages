@@ -1,0 +1,2 @@
+RewriteCond %{HTTP_HOST} ^www.newlaunchgodrej.in/godrej-bandra-bay/ [NC]
+RewriteRule (.*) https://newlaunchgodrej.in/godrej-bandra-bay/ [L,R=301]
