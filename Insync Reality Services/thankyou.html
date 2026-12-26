@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="assets/images/logo/insync_favicon.png">
+  <title>Thank You - Insync Realty Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      /* Changed from height: 100% */
+      overflow-x: hidden;
+      /* Changed from overflow: hidden to allow vertical scrolling */
+      background: #eef5ff;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 60% at 8% 8%, rgba(219, 234, 254, 0.95) 0%, transparent 55%),
+        radial-gradient(ellipse 65% 55% at 92% 88%, rgba(207, 250, 254, 0.9) 0%, transparent 55%),
+        radial-gradient(ellipse 55% 50% at 50% 45%, rgba(238, 242, 255, 0.75) 0%, transparent 60%),
+        linear-gradient(145deg, #e4f0ff 0%, #f4faff 40%, #ecf9ff 70%, #eef0ff 100%);
+      animation: bgShift 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      from {
+        filter: hue-rotate(0deg) brightness(1);
+      }
+
+      to {
+        filter: hue-rotate(6deg) brightness(1.02);
+      }
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatBlob 14s ease-in-out infinite;
+    }
+
+    .blob-1 {
+      width: 520px;
+      height: 520px;
+      background: rgba(59, 130, 246, 0.055);
+      top: -160px;
+      left: -140px;
+      animation-delay: 0s;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(6, 182, 212, 0.065);
+      bottom: -110px;
+      right: -90px;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(99, 102, 241, 0.045);
+      top: 38%;
+      left: 62%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      40% {
+        transform: translate(22px, -32px) scale(1.04);
+      }
+
+      70% {
+        transform: translate(-16px, 20px) scale(0.97);
+      }
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .main-section {
+      position: relative;
+      /* Unlocked from fixed position */
+      min-height: 100vh;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 40px;
+      /* Added more top/bottom padding so it doesn't touch edges */
+    }
+
+    .thank-card {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      padding: 36px 40px 32px;
+      max-width: 580px;
+      width: 100%;
+      backdrop-filter: blur(28px);
+      box-shadow:
+        0 24px 64px rgba(59, 130, 246, 0.1),
+        0 4px 20px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      text-align: center;
+      opacity: 0;
+      animation: cardIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(36px) scale(0.97);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @media(max-width:640px) {
+      .thank-card {
+        padding: 24px 20px;
+        border-radius: 24px;
+      }
+
+      .success-ring {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 12px;
+      }
+
+      .headline {
+        font-size: 1.8rem;
+        margin-bottom: 16px;
+      }
+    }
+
+    .success-ring {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 18px;
+    }
+
+    .success-ring svg {
+      position: absolute;
+      inset: 0;
+      animation: ringAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+    }
+
+    @keyframes ringAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-90deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .ring-svg circle {
+      stroke-dasharray: 283;
+      stroke-dashoffset: 283;
+      animation: ringDraw 1.3s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+      transform-origin: center;
+    }
+
+    @keyframes ringDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .inner-circle {
+      position: absolute;
+      inset: 12px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: circleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s both;
+      box-shadow: 0 8px 28px rgba(37, 99, 235, 0.3);
+    }
+
+    @keyframes circleIn {
+      from {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .check-icon {
+      color: white;
+      font-size: 20px;
+      animation: checkIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.85s both;
+    }
+
+    @keyframes checkIn {
+      from {
+        opacity: 0;
+        transform: scale(0) rotate(-30deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      background: rgba(59, 130, 246, 0.08);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: 40px;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+        filter: blur(3px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #3b82f6;
+      border-radius: 50%;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6);
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(59, 130, 246, 0);
+      }
+    }
+
+    .badge span {
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .headline {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s forwards;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #0891b2 55%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .steps-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s forwards;
+    }
+
+    .step-card {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 10px 14px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+    }
+
+    .step-card.blue {
+      background: linear-gradient(145deg, #eff6ff, #dbeafe);
+      border-color: rgba(59, 130, 246, 0.18);
+    }
+
+    .step-card.cyan {
+      background: linear-gradient(145deg, #ecfeff, #cffafe);
+      border-color: rgba(6, 182, 212, 0.18);
+    }
+
+    .step-card.violet {
+      background: linear-gradient(145deg, #f5f3ff, #ede9fe);
+      border-color: rgba(139, 92, 246, 0.18);
+    }
+
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-icon-bubble {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .step-card:hover .step-icon-bubble {
+      transform: scale(1.12) rotate(-5deg);
+    }
+
+    .step-card.blue .step-icon-bubble {
+      background: rgba(37, 99, 235, 0.12);
+      color: #2563eb;
+    }
+
+    .step-card.cyan .step-icon-bubble {
+      background: rgba(6, 182, 212, 0.14);
+      color: #0891b2;
+    }
+
+    .step-card.violet .step-icon-bubble {
+      background: rgba(139, 92, 246, 0.12);
+      color: #7c3aed;
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .step-card.blue .step-title {
+      color: #1e40af;
+    }
+
+    .step-card.cyan .step-title {
+      color: #0e7490;
+    }
+
+    .step-card.violet .step-title {
+      color: #5b21b6;
+    }
+
+    .step-sub {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 3px;
+      text-align: center;
+    }
+
+    @media(max-width:480px) {
+      .steps-row {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .step-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .step-icon-bubble {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .step-title,
+      .step-sub {
+        text-align: left;
+      }
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.15), transparent);
+      margin-bottom: 18px;
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.3s forwards;
+    }
+
+    .contact-section {
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.45s forwards;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .contact-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(241, 248, 255, 0.85));
+      border: 1px solid rgba(59, 130, 246, 0.11);
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.06);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .contact-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(59, 130, 246, 0.13);
+      border-color: rgba(59, 130, 246, 0.24);
+      background: linear-gradient(135deg, #ffffff, #eff6ff);
+    }
+
+    .tile-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .tile-icon.phone {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #2563eb;
+    }
+
+    .tile-icon.mail {
+      background: linear-gradient(135deg, #cffafe, #a5f3fc);
+      color: #0891b2;
+    }
+
+    .tile-icon.home {
+      background: linear-gradient(135deg, #f0fdf4, #bbf7d0);
+      color: #059669;
+    }
+
+    .tile-body {
+      text-align: left;
+      overflow: hidden;
+    }
+
+    .tile-type {
+      font-size: 9px;
+      font-weight: 700;
+      color: #94a3b8;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .tile-value {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media(max-width:520px) {
+      .bottom-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall linear forwards;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <nav class="navbar" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-center">
+      <a href="index.html">
+        <img src="assets/images/logo/logo.png" alt="Insync Logo" class="h-12 sm:h-14"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="hidden items-center gap-2">
+          <div
+            style="width:30px;height:30px;background:linear-gradient(135deg,#2563eb,#06b6d4);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+            <i class="fas fa-building text-white" style="font-size:10px;"></i>
+          </div>
+          <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#1e293b;">Insync Realty</span>
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <section class="main-section">
+    <div class="thank-card">
+
+      <div class="success-ring">
+        <svg class="ring-svg" viewBox="0 0 110 110" fill="none">
+          <circle cx="55" cy="55" r="45" stroke="url(#rg)" stroke-width="2.5" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="100%" stop-color="#06b6d4" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="inner-circle">
+          <i class="fas fa-check check-icon"></i>
+        </div>
+      </div>
+
+      <div class="badge">
+        <div class="pulse-dot"></div>
+        <span>Submission Received</span>
+      </div>
+
+      <h1 class="headline gradient-text">Thank You!</h1>
+
+      <div class="steps-row">
+        <div class="step-card blue">
+          <div class="step-icon-bubble"><i class="fas fa-clipboard-check"></i></div>
+          <div class="step-title">Form Submitted</div>
+          <div class="step-sub sm:block hidden">Details received</div>
+        </div>
+        <div class="step-card cyan">
+          <div class="step-icon-bubble"><i class="fas fa-magnifying-glass"></i></div>
+          <div class="step-title">Expert Review</div>
+          <div class="step-sub sm:block hidden">Best match analysis</div>
+        </div>
+        <div class="step-card violet">
+          <div class="step-icon-bubble"><i class="fas fa-phone-volume"></i></div>
+          <div class="step-title">We'll Contact You</div>
+          <div class="step-sub">Within 24 hours</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="contact-section">
+        <div class="bottom-row">
+          <a href="tel:+919986307130" class="contact-tile">
+            <div class="tile-icon phone"><i class="fas fa-phone"></i></div>
+            <div class="tile-body">
+              <div class="tile-type">Call Us</div>
+              <div class="tile-value">+91 99863 07130</div>
+            </div>
+          </a>
+          <a href="index.html" class="contact-tile">
+            <div class="tile-icon home"><i class="fas fa-house"></i></div>
+            <div class="tile-body">
+              <div class="tile-value">Home</div>
+            </div>
+          </a>
+          <a href="mailto:info@insyncrealty.co.in" class="contact-tile">
+            <div class="tile-icon mail"><i class="fas fa-envelope"></i></div>
+            <div class="tile-body">
+              <div class="tile-type">Email Us</div>
+              <div class="tile-value">info@insyncrealty.co.in</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    function launchConfetti() {
+      const colors = ['#3b82f6', '#06b6d4', '#8b5cf6', '#f59e0b', '#10b981', '#60a5fa', '#a5f3fc', '#c7d2fe'];
+      for (let i = 0; i < 65; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'confetti-piece';
+          const size = Math.random() * 9 + 5;
+          el.style.cssText = `left:${Math.random() * 100}vw;width:${size}px;height:${size * (Math.random() > 0.5 ? 1 : 0.38)}px;background:${colors[Math.floor(Math.random() * colors.length)]};animation-duration:${Math.random() * 2 + 2.2}s;border-radius:${Math.random() > 0.5 ? '50%' : '3px'};`;
+          document.body.appendChild(el);
+          el.addEventListener('animationend', () => el.remove());
+        }, i * 38);
+      }
+    }
+    setTimeout(launchConfetti, 650);
+    setTimeout(launchConfetti, 2000);
+
+    // Redirect after 5 seconds
+    setTimeout(() => { window.location.href = 'index.html'; }, 5000);
+  </script>
+</body>
+
+</html>
