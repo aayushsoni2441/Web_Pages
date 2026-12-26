@@ -1,0 +1,2 @@
+RewriteCond %{HTTP_HOST} ^www.new-launch-projects.in/test/ [NC]
+RewriteRule (.*) https://new-launch-projects.in/test/ [L,R=301]
