@@ -1,2 +1,0 @@
-RewriteCond %{HTTP_HOST} ^www.insyncrealty.co.in/ [NC]
-RewriteRule (.*) https://insyncrealty.co.in/ [L,R=301]
